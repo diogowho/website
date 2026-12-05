@@ -11,4 +11,10 @@
   "observability": {
     "enabled": true,
   },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "diogocastro.net", "custom_domain": true },
+    { "pattern": "www.diogocastro.net" },
+  ],
 }
