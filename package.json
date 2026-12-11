@@ -19,7 +19,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.12",
     "tailwindcss": "^4.3.5",
-    "wrangler": "^4.164.0"
+    "wrangler": "^4.172.1"
   },
   "devDependencies": {
     "prettier": "^3.10.1"
