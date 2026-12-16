@@ -1,56 +1,84 @@
 ---
-import '../styles/globals.css';
+import "../styles/globals.css";
 
 interface Props {
-	title?: string;
-	description?: string;
-	frontmatter?: { title?: string; description?: string };
+  title?: string;
+  description?: string;
+  frontmatter?: { title?: string; description?: string };
 }
 
 const frontmatter = Astro.props.frontmatter ?? {};
-const title = Astro.props.title ?? frontmatter.title ?? 'Diogo Castro';
+const title = Astro.props.title ?? frontmatter.title ?? "Diogo Castro";
 const description =
-	Astro.props.description ??
-	frontmatter.description ??
-	'Diogo Castro — computer science undergraduate at the Polytechnic University of Setúbal, messing with computers and networks (AS207118).';
+  Astro.props.description ??
+  frontmatter.description ??
+  "Diogo Castro — computer science undergraduate at the Polytechnic University of Setúbal, messing with computers and networks (AS207118).";
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>{title}</title>
-		<meta name="description" content={description} />
-		<meta name="author" content="Diogo Castro" />
-		<meta name="robots" content="index, follow" />
-		<meta name="color-scheme" content="light dark" />
-		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF9" />
-		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212" />
-		<link rel="canonical" href={canonical} />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Diogo Castro" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#FBFBF9"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#121212"
+    />
+    <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="Diogo Castro" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonical} />
-		<meta property="og:locale" content="en_US" />
-		<meta name="twitter:card" content="summary" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Diogo Castro" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
 
-		<link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
 
-		<slot name="head" />
-	</head>
-	<body class="m-0 bg-paper font-sans leading-[1.6] text-ink antialiased selection:bg-ink selection:text-paper">
-		<header class="mx-auto flex max-w-xl items-baseline justify-between px-6 pt-8">
-			<a
-				href="/"
-				class="rounded-[2px] font-semibold text-ink no-underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ink focus-visible:outline-offset-4"
-				>~</a
-			>
-		</header>
-		<slot />
-	</body>
+    <slot name="head" />
+  </head>
+  <body class="m-0 bg-paper font-sans leading-[1.6] text-ink antialiased selection:bg-ink selection:text-paper">
+    <header class="mx-auto flex max-w-xl items-baseline justify-between px-6 pt-8">
+      <a
+        href="/"
+        aria-current={path === "/" ? "page" : undefined}
+        class:list={[
+          "rounded-[2px] font-semibold text-ink no-underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ink focus-visible:outline-offset-4",
+          path === "/" && "underline decoration-muted underline-offset-[0.2em]",
+        ]}
+      >
+        ~
+      </a>
+      <nav aria-label="Main">
+        <a
+          href="/uses"
+          aria-current={path === "/uses" ? "page" : undefined}
+          class:list={[
+            "rounded-[2px] no-underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ink focus-visible:outline-offset-4",
+            path === "/uses"
+              ? "text-ink underline decoration-muted underline-offset-[0.2em]"
+              : "text-muted hover:text-ink",
+          ]}
+        >
+          uses
+        </a>
+      </nav>
+    </header>
+    <slot />
+  </body>
 </html>
