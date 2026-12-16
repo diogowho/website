@@ -1,0 +1,207 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+interface HardwareItem {
+  name: string;
+  hostname?: string;
+  note?: string[];
+  href?: string;
+}
+
+interface SoftwareItem {
+  name: string;
+  note?: string;
+  href?: string;
+}
+
+interface SoftwareCategory {
+  category: string;
+  items: SoftwareItem[];
+}
+
+const itemLinkClass =
+  "rounded-[2px] text-lg underline decoration-muted underline-offset-[0.2em] hover:decoration-ink focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ink focus-visible:outline-offset-4";
+
+const hardware: HardwareItem[] = [
+  {
+    name: "Mac Mini",
+    hostname: "Pollux",
+    note: ["M6", "24 GB RAM", "512 GB SSD", "2.5G Ethernet"],
+  },
+  {
+    name: "UDM Pro",
+    hostname: "Polaris",
+    note: ["Paired with an U7 Lite"],
+    href: "https://eu.store.ui.com/eu/en/category/cloud-gateways-large-scale/products/udm-pro",
+  },
+  { name: "iPhone 15 Pro", note: ["128 GB"] },
+  { name: "AirPods Pro", note: ["3rd generation"] },
+  {
+    name: "MacBook Pro",
+    note: ["M3 Pro", "18 GB RAM", "512 GB SSD", "16-inch"],
+  },
+  { name: "Apple Watch", note: ["Series 11", "42mm"] },
+  { name: "iPad Air", note: ["M3", "118 GB", "11-inch", "Apple Pencil Pro"] },
+  { name: "MacBook Air", note: ["M1", "8 GB RAM", "256 GB SSD", "13-inch"] },
+  {
+    name: "Steam Controller",
+    href: "https://store.steampowered.com/hardware/steamcontroller",
+  },
+];
+
+const software: SoftwareCategory[] = [
+  {
+    category: "Browser & Extensions",
+    items: [
+      { name: "Safari", note: "main browser" },
+      { name: "uBlock Origin Lite", href: "https://github.com/gorhill/uBlock" },
+      { name: "SponsorBlock", href: "https://sponsor.ajay.app" },
+      { name: "Vinegar", href: "https://andadinosaur.com/launch-vinegar" },
+      {
+        name: "Baking Soda",
+        href: "https://andadinosaur.com/launch-baking-soda",
+      },
+      { name: "Privacy Badger", href: "https://privacybadger.org" },
+      {
+        name: "Consent-O-Matic",
+        href: "https://github.com/cavi-au/Consent-O-Matic",
+      },
+      {
+        name: "Refined GitHub",
+        href: "https://github.com/refined-github/refined-github",
+      },
+    ],
+  },
+  {
+    category: "Development",
+    items: [
+      {
+        name: "Rex",
+        href: "https://www.superlogical.com/rex",
+        note: "Terminal multiplexer built on libghostty",
+      },
+      { name: "UTM", href: "https://getutm.app" },
+      { name: "Xcode", href: "https://developer.apple.com/xcode/" },
+      {
+        name: "Xcodes",
+        href: "https://github.com/XcodesOrg/XcodesApp",
+        note: "Install and switch between versions of Xcode",
+      },
+      {
+        name: "Hammerspoon",
+        href: "https://www.hammerspoon.org",
+        note: "macOS Automation with JavaScript (I use this as a Window Manager, well... sort of)",
+      },
+    ],
+  },
+  {
+    category: "Creative",
+    items: [
+      { name: "Sketch", href: "https://www.sketch.com" },
+      {
+        name: "SF Symbols",
+        href: "https://developer.apple.com/sf-symbols/",
+        note: "Tool that provides consistent, highly configurable symbols for apps",
+      },
+      { name: "Procreate", href: "https://procreate.com/procreate" },
+      { name: "Pixelmator Pro", href: "https://www.apple.com/pixelmator-pro/" },
+    ],
+  },
+  {
+    category: "Utilities",
+    items: [
+      {
+        name: "Actions",
+        href: "https://sindresorhus.com/actions",
+        note: "Additional actions for Shortcuts",
+      },
+      { name: "Homebrew", href: "https://brew.sh" },
+      { name: "WireGuard", href: "https://www.wireguard.com" },
+      {
+        name: "MonitorControl",
+        href: "https://github.com/MonitorControl/MonitorControl",
+      },
+    ],
+  },
+];
+
+function noteOf(item: HardwareItem): string {
+  return (item.note ?? []).join(", ");
+}
+---
+
+<Layout
+  title="Uses — Diogo Castro"
+  description="The hardware and software I use day to day."
+>
+  <main class="mx-auto max-w-xl px-6 pt-[clamp(3rem,12vh,7rem)] pb-12">
+    <header>
+      <h1 class="mb-7 font-rounded text-[clamp(2.5rem,8vw,4rem)] font-semibold leading-[1.05] tracking-[-0.02em]">
+        Uses
+      </h1>
+      <p class="max-w-[34rem] text-lg leading-[1.65] text-muted">
+        The hardware and software I use every day.
+      </p>
+    </header>
+
+    <section aria-labelledby="hardware" class="mt-12 border-t border-line pt-8">
+      <h2 id="hardware" class="mb-6 text-2xl font-semibold">
+        Hardware
+      </h2>
+      <ul class="m-0 list-none space-y-4 p-0">
+        {hardware.map((item) => (
+          <li>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              {item.href ? (
+                <a href={item.href} class={itemLinkClass}>
+                  {item.name}
+                </a>
+              ) : (
+                <span class="text-lg">{item.name}</span>
+              )}
+              {item.hostname && (
+                <span class="rounded-[2px] border border-line px-1.5 py-0.5 font-mono text-[0.78em] text-muted">
+                  {item.hostname}
+                </span>
+              )}
+            </div>
+            {noteOf(item) && (
+              <p class="mt-1.5 font-mono text-[0.82em] text-muted">
+                {noteOf(item)}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="software" class="mt-12 border-t border-line pt-8">
+      <h2 id="software" class="mb-6 text-2xl font-semibold">
+        Software
+      </h2>
+      {software.map((group) => (
+        <section aria-label={group.category}>
+          <h3 class="mb-3 mt-8 text-xl font-semibold">{group.category}</h3>
+          <ul class="m-0 list-none space-y-[0.85rem] p-0">
+            {group.items.map((item) => (
+              <li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                {item.href ? (
+                  <a href={item.href} class={itemLinkClass}>
+                    {item.name}
+                  </a>
+                ) : (
+                  <span class="text-lg">{item.name}</span>
+                )}
+                {item.note && (
+                  <span class="ml-auto text-right font-mono text-[0.82em] text-muted">
+                    {item.note}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </section>
+  </main>
+</Layout>
