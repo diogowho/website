@@ -7,10 +7,24 @@ image: nixos
 
 dependencies:
   - nodejs_22
+  - patchelf
+  - gcc
 
 steps:
   - name: "Install dependencies"
     command: npm ci
+  - name: "Patch native binaries for NixOS"
+    command: |
+      set -euo pipefail
+      loader="$(cat "$NIX_CC/nix-support/dynamic-linker" 2>/dev/null || nix eval --raw nixpkgs#stdenv.cc.bintools.dynamicLinker)"
+      rpath="$(dirname "$loader"):$(dirname "$(g++ -print-file-name=libstdc++.so.6)")"
+      find node_modules -type f -perm -u+x -print0 | while IFS= read -r -d '' f; do
+        interp="$(patchelf --print-interpreter "$f" 2>/dev/null || true)"
+        if [ -n "$interp" ] && [ "$interp" != "$loader" ]; then
+          patchelf --set-interpreter "$loader" --set-rpath "$rpath" "$f"
+          echo "patched $f"
+        fi
+      done
   - name: "Build"
     command: npm run build
   - name: "Deploy to Cloudflare Workers"
