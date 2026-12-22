@@ -42,18 +42,26 @@ const hardware: HardwareItem[] = [
   },
   { name: "Apple Watch", note: ["Series 11", "42mm"] },
   { name: "iPad Air", note: ["M3", "118 GB", "11-inch", "Apple Pencil Pro"] },
-  { name: "MacBook Air", note: ["M1", "8 GB RAM", "256 GB SSD", "13-inch"] },
   {
     name: "Steam Controller",
     href: "https://store.steampowered.com/hardware/steamcontroller",
   },
+  {
+    name: "YubiKey 5C NFC",
+    href: "https://www.yubico.com/gb/product/yubikey-5-series/yubikey-5c-nfc/",
+  },
+  {
+    name: "2x Yubico's Security Key C NFC",
+    href: "https://www.yubico.com/gb/product/security-key-series/security-key-c-nfc-by-yubico-black/",
+  },
+  { name: "MacBook Air", note: ["M1", "8 GB RAM", "256 GB SSD", "13-inch"] },
 ];
 
 const software: SoftwareCategory[] = [
   {
     category: "Browser & Extensions",
     items: [
-      { name: "Safari", note: "main browser" },
+      { name: "Safari", note: "Main browser" },
       { name: "uBlock Origin Lite", href: "https://github.com/gorhill/uBlock" },
       { name: "SponsorBlock", href: "https://sponsor.ajay.app" },
       { name: "Vinegar", href: "https://andadinosaur.com/launch-vinegar" },
@@ -80,31 +88,51 @@ const software: SoftwareCategory[] = [
         href: "https://www.superlogical.com/rex",
         note: "Terminal multiplexer built on libghostty",
       },
-      { name: "UTM", href: "https://getutm.app" },
-      { name: "Xcode", href: "https://developer.apple.com/xcode/" },
       {
-        name: "Xcodes",
-        href: "https://github.com/XcodesOrg/XcodesApp",
-        note: "Install and switch between versions of Xcode",
+        name: "Neovim",
+        href: "https://neovim.io",
+        note: "Customizable, Vim-based text editor commonly used for writing and editing code",
       },
       {
-        name: "Hammerspoon",
-        href: "https://www.hammerspoon.org",
-        note: "macOS Automation with JavaScript (I use this as a Window Manager, well... sort of)",
+        name: "UTM",
+        href: "https://getutm.app",
+        note: "Virtual Machines on Apple devices",
+      },
+      {
+        name: "Xcode",
+        href: "https://developer.apple.com/xcode/",
+        note: "Apple's IDE for building, testing, and debugging apps for iPhone, Mac, and other Apple devices",
+      },
+      {
+        name: "container",
+        href: "https://github.com/apple/container",
+        note: "Lightweight Linux containers and virtual machines on macOS",
       },
     ],
   },
   {
     category: "Creative",
     items: [
-      { name: "Sketch", href: "https://www.sketch.com" },
+      {
+        name: "Sketch",
+        href: "https://www.sketch.com",
+        note: "A design tool that covers the full product design process",
+      },
       {
         name: "SF Symbols",
         href: "https://developer.apple.com/sf-symbols/",
         note: "Tool that provides consistent, highly configurable symbols for apps",
       },
-      { name: "Procreate", href: "https://procreate.com/procreate" },
-      { name: "Pixelmator Pro", href: "https://www.apple.com/pixelmator-pro/" },
+      {
+        name: "Procreate",
+        href: "https://procreate.com/procreate",
+        note: "Drawing app for iPad",
+      },
+      {
+        name: "Pixelmator Pro",
+        href: "https://www.apple.com/pixelmator-pro/",
+        note: "Image-editing and graphic-design app",
+      },
     ],
   },
   {
@@ -115,11 +143,20 @@ const software: SoftwareCategory[] = [
         href: "https://sindresorhus.com/actions",
         note: "Additional actions for Shortcuts",
       },
-      { name: "Homebrew", href: "https://brew.sh" },
-      { name: "WireGuard", href: "https://www.wireguard.com" },
       {
-        name: "MonitorControl",
-        href: "https://github.com/MonitorControl/MonitorControl",
+        name: "Homebrew",
+        href: "https://brew.sh",
+        note: "The greatest package manager for macOS",
+      },
+      {
+        name: "WireGuard",
+        href: "https://www.wireguard.com",
+        note: "Fast, modern, secure VPN tunnel",
+      },
+      {
+        name: "Nix",
+        href: "https://nixos.org",
+        note: "Reproducible package manager, and functional programming language used to declaratively configure systems",
       },
     ],
   },
