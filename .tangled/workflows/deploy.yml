@@ -1,0 +1,17 @@
+when:
+  - event: push
+    branch: main
+
+engine: microvm
+image: nixos
+
+dependencies:
+  - nodejs_22
+
+steps:
+  - name: "Install dependencies"
+    command: npm ci
+  - name: "Build"
+    command: npm run build
+  - name: "Deploy to Cloudflare Workers"
+    command: npx cf deploy --prebuilt -f
