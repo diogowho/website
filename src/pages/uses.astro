@@ -168,6 +168,11 @@ const software: SoftwareCategory[] = [
         href: "https://github.com/objective-see/LuLu",
         note: "Outgoing firewall for macOS",
       },
+      {
+        name: "Beeper",
+        href: "https://www.beeper.com",
+        note: "One inbox for all your chats",
+      },
     ],
   },
 ];
@@ -186,7 +191,7 @@ function noteOf(item: HardwareItem): string {
       <h1 class="mb-7 font-rounded text-[clamp(2.5rem,8vw,4rem)] font-semibold leading-[1.05] tracking-[-0.02em]">
         Uses
       </h1>
-      <p class="max-w-[34rem] text-lg leading-[1.65] text-muted">
+      <p class="max-w-136 text-lg leading-[1.65] text-muted">
         The hardware and software I use every day.
       </p>
     </header>
@@ -207,7 +212,7 @@ function noteOf(item: HardwareItem): string {
                 <span class="text-lg">{item.name}</span>
               )}
               {item.hostname && (
-                <span class="rounded-[2px] border border-line px-1.5 py-0.5 font-mono text-[0.78em] text-muted">
+                <span class="rounded-xs border border-line px-1.5 py-0.5 font-mono text-[0.78em] text-muted">
                   {item.hostname}
                 </span>
               )}
@@ -250,5 +255,18 @@ function noteOf(item: HardwareItem): string {
         </section>
       ))}
     </section>
+
+    <hr class="mt-12 border-line" />
+
+    <p class="mt-8 max-w-136 text-lg leading-[1.65] text-muted">
+      I generally prefer software that does one thing well, feels native to its
+      platform and doesn't get in the way. I also have a slight tendency to
+      overengineer things.
+    </p>
+    <p class="mt-4 max-w-136 text-lg leading-[1.65] text-muted">
+      I use a mixture of commercial and open-source software, and I'm perfectly
+      happy paying for something when it saves me time or makes my life
+      noticeably nicer.
+    </p>
   </main>
 </Layout>
