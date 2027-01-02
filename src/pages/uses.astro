@@ -3,7 +3,6 @@ import Layout from "../layouts/Layout.astro";
 
 interface HardwareItem {
   name: string;
-  hostname?: string;
   note?: string[];
   href?: string;
 }
@@ -25,12 +24,10 @@ const itemLinkClass =
 const hardware: HardwareItem[] = [
   {
     name: "Mac Mini",
-    hostname: "Pollux",
     note: ["M6", "24 GB RAM", "512 GB SSD", "2.5G Ethernet"],
   },
   {
     name: "UDM Pro",
-    hostname: "Polaris",
     note: ["Paired with an U7 Lite"],
     href: "https://eu.store.ui.com/eu/en/category/cloud-gateways-large-scale/products/udm-pro",
   },
@@ -210,11 +207,6 @@ function noteOf(item: HardwareItem): string {
                 </a>
               ) : (
                 <span class="text-lg">{item.name}</span>
-              )}
-              {item.hostname && (
-                <span class="rounded-xs border border-line px-1.5 py-0.5 font-mono text-[0.78em] text-muted">
-                  {item.hostname}
-                </span>
               )}
             </div>
             {noteOf(item) && (
